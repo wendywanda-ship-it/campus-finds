@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ heading }} | Campus Finds{% endblock %}
+{% block content %}
+<section class="reporting-page">
+  <div class="reporting-intro">
+    <span class="eyebrow eyebrow-lilac">A SMALL ACT, A BIG DIFFERENCE</span>
+    <h1>{{ heading }}<span class="heading-sparkle" aria-hidden="true">✦</span></h1>
+    <p>Every useful detail is one more clue. Take a breath, tell your story, and we’ll help get it out there.</p>
+    <div class="reporting-photo">
+      <img src="{% static 'images/campus-library.jpg' %}" alt="A welcoming university library">
+      <span class="photo-caption"><span class="caption-dot"></span> Your campus community is here to help</span>
+    </div>
+    <div class="reporting-tip"><span>✿</span><p><b>A little tip</b><br>Clear descriptions and familiar campus spots make reports easier to recognize.</p></div>
+  </div>
+  <div class="reporting-form-wrap">
+    <div class="form-step"><span>✦</span> YOUR REPORT <i></i> JUST A FEW DETAILS</div>
+    <div class="form-card reporting-card">
+      <form method="post" enctype="multipart/form-data" class="stack-form" data-camera-form>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="error-box">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}
+          {% if field.name != "image" %}
+            <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}{% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}</div>
+          {% endif %}
+        {% endfor %}
+        <div class="field photo-field">
+          <label for="{{ form.image.id_for_label }}">Add a photo <span class="muted">(optional, up to 5 MB)</span></label>
+          <div class="upload-box">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <div class="upload-copy"><b>Show us what you mean</b><span>Choose an image or snap one right now.</span></div>
+            {{ form.image }}
+            {% if form.image.errors %}<div class="field-errors">{{ form.image.errors }}</div>{% endif %}
+          </div>
+          {% if report and report.image %}<img class="camera-preview existing-photo" src="{{ report.image.url }}" alt="Current photo of {{ report.item_name }}">{% endif %}
+          <img class="camera-preview file-preview" data-file-preview alt="Selected item photo preview" hidden>
+          <div class="camera-controls">
+            <button class="button button-outline" type="button" data-camera-start><span aria-hidden="true">◎</span> Use camera</button>
+            <button class="button button-outline" type="button" data-camera-capture hidden>Capture photo</button>
+            <button class="button button-quiet" type="button" data-camera-retake hidden>Retake</button>
+            <span class="camera-status muted" data-camera-status aria-live="polite"></span>
+          </div>
+          <video class="camera-preview" data-camera-preview autoplay playsinline muted hidden></video>
+          <img class="camera-preview captured-photo" data-camera-photo alt="Captured item photograph" hidden>
+          <canvas data-camera-canvas hidden></canvas>
+        </div>
+        <div class="report-form-footer">
+          <p><span aria-hidden="true">♡</span> Thanks for looking out for your campus.</p>
+          <div class="button-row"><button class="button button-ink" type="submit">{% if report %}Save my changes{% else %}Share my report{% endif %} <span aria-hidden="true">↗</span></button><a class="button button-soft" href="{% if report %}{% url 'item_detail' report.pk %}{% else %}{% url 'dashboard' %}{% endif %}">Cancel</a></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

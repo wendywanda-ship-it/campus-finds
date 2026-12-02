@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Smart matches | Campus Finds{% endblock %}
+{% block content %}
+<section class="matches-page">
+  <div class="matches-hero">
+    <div class="matches-hero-copy"><span class="eyebrow eyebrow-yellow">WHEN CAMPUS CLUES COME TOGETHER</span><h1>Little clues.<br><span>Big reunions.</span></h1><p>We compare your reports with the campus board and bring the most promising possibilities to the top.</p><div class="matches-promise"><span>✦</span> Real reports, thoughtful suggestions. Always a possibility—not a promise.</div></div>
+    <div class="matches-hero-art" aria-hidden="true"><div class="match-orbit orbit-a"></div><div class="match-orbit orbit-b"></div><div class="match-lens-illustration">⌕</div><span class="match-art-star">✦</span><span class="match-art-heart">♡</span><span class="match-art-dot"></span></div>
+  </div>
+  <div class="page-shell matches-shell">
+    <div class="section-heading compact matches-heading"><div><span class="eyebrow eyebrow-lilac">YOUR REPORTS, RECONNECTED</span><h2>Potential matches</h2></div><a class="button button-soft button-small" href="{% url 'item_search' %}">Explore all items <span aria-hidden="true">↗</span></a></div>
+    {% if matches %}
+      <div class="match-list">
+        {% for match in matches %}
+          <article class="match-card">
+            <div class="match-card-top"><span class="match-found-pill"><i></i> POTENTIAL CONNECTION</span><div class="score-ring" style="--score: {{ match.score_percent }}%"><div><strong>{{ match.score_percent }}<small>%</small></strong><span>similarity</span></div></div></div>
+            <div class="match-items">
+              <a class="match-item" href="{% url 'item_detail' match.source.pk %}">
+                <div class="match-item-photo">{% if match.source.image %}<img src="{{ match.source.image.url }}" alt="Photo of {{ match.source.item_name }}">{% else %}<span aria-hidden="true">⌕</span>{% endif %}</div>
+                <div class="match-item-copy"><span class="badge badge-{{ match.source.report_type }}">{{ match.source.get_report_type_display }}</span><h3>{{ match.source.item_name }}</h3><p>{{ match.source.description|truncatewords:17 }}</p><small>{{ match.source.location }} · {{ match.source.item_date|date:"M j" }}</small></div>
+              </a>
+              <div class="match-connector" aria-hidden="true"><span>✦</span><i></i><b>↔</b><i></i><span>✦</span></div>
+              <a class="match-item" href="{% url 'item_detail' match.report.pk %}">
+                <div class="match-item-photo">{% if match.report.image %}<img src="{{ match.report.image.url }}" alt="Photo of {{ match.report.item_name }}">{% else %}<span aria-hidden="true">⌕</span>{% endif %}</div>
+                <div class="match-item-copy"><span class="badge badge-{{ match.report.report_type }}">{{ match.report.get_report_type_display }}</span><h3>{{ match.report.item_name }}</h3><p>{{ match.report.description|truncatewords:17 }}</p><small>{{ match.report.location }} · {{ match.report.item_date|date:"M j" }}</small></div>
+              </a>
+            </div>
+            <div class="match-reasons"><span class="reason-label">Clues that line up</span>{% for reason in match.reasons %}<span class="reason-pill">✦ {{ reason }}</span>{% empty %}<span class="reason-pill">Some item details are similar</span>{% endfor %}</div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="matches-empty"><div class="empty-lens" aria-hidden="true">⌕<span>✦</span></div><span class="eyebrow eyebrow-lilac">THE NEXT CLUE COULD BE YOURS</span><h2>No connections just yet</h2><p>When a report shares enough meaningful details with another campus item, you’ll find it here.</p><a class="button button-ink" href="{% url 'report_create' 'lost' %}">Add a lost report <span aria-hidden="true">↗</span></a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Log in | Campus Finds{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-layout">
+    <div class="auth-art">
+      <img src="{% static 'images/campus-friends.jpg' %}" alt="Students connecting on campus">
+      <div class="auth-art-wash"></div>
+      <a class="auth-art-brand" href="{% url 'home' %}"><span>✦</span> A campus that cares.</a>
+      <div class="auth-art-caption"><span class="eyebrow eyebrow-yellow">WELCOME BACK</span><h2>Your campus community<br>is just around the corner.</h2><p>Lost something? Found something? You’re in the right place.</p></div>
+      <span class="auth-art-sticker" aria-hidden="true">you<br>belong<br><b>here</b> ♡</span>
+    </div>
+    <div class="auth-form-side">
+      <div class="form-card auth-card">
+        <span class="eyebrow eyebrow-lilac">YOUR CAMPUS IS WAITING</span>
+        <h1>Welcome back!</h1>
+        <p class="muted">Log in and let’s see what’s happening around campus.</p>
+        <form method="post" class="stack-form">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next }}">
+          {% if form.non_field_errors %}<div class="error-box">{{ form.non_field_errors }}</div>{% endif %}
+          {% for field in form %}
+            <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}</div>
+          {% endfor %}
+          <button class="button button-ink button-wide" type="submit">Let me in <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="form-foot">New to Campus Finds? <a href="{% url 'register' %}">Come on in <span aria-hidden="true">→</span></a></p>
+      </div>
+      <p class="auth-kindness"><span>✿</span> Finders keepers? Not here. Let’s reunite things.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

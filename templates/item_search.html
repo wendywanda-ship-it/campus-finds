@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Explore items | Campus Finds{% endblock %}
+{% block content %}
+<section class="explore-hero">
+  <div class="explore-heading">
+    <span class="eyebrow eyebrow-lilac">THE CAMPUS COMMUNITY BOARD</span>
+    <h1>Good things are <span>out there.</span></h1>
+    <p>Maybe the thing you’re looking for has already found its way here.</p>
+  </div>
+  <div class="explore-stamp" aria-hidden="true"><span>LOOK<br>CLOSER</span><b>⌕</b></div>
+</section>
+<section class="page-shell explore-shell">
+  <form method="get" class="search-panel">
+    <div class="field search-query"><label for="q">What are you looking for?</label><div class="input-with-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="q" name="q" value="{{ query }}" placeholder="Try “blue water bottle”"></div></div>
+    <div class="field"><label for="category">Category</label><select id="category" name="category"><option value="">All categories</option>{% for value,label in categories %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="type">Looking for</label><select id="type" name="type"><option value="">Lost &amp; found</option><option value="lost" {% if selected_type == "lost" %}selected{% endif %}>Lost items</option><option value="found" {% if selected_type == "found" %}selected{% endif %}>Found items</option></select></div>
+    <div class="field"><label for="location">Campus spot</label><input id="location" name="location" value="{{ location }}" placeholder="e.g. Library"></div>
+    <button class="button button-ink search-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg> Find items</button>
+  </form>
+  <div class="section-heading compact explore-results-heading"><div><span class="eyebrow eyebrow-blue">THE LATEST CLUES</span><h2>{{ reports|length }} report{{ reports|length|pluralize }} to explore</h2></div><a class="button button-lilac button-small" href="{% url 'report_create' 'found' %}">Found something? Share it <span aria-hidden="true">↗</span></a></div>
+  {% include "partials/report_cards.html" with reports=reports empty_text="No reports match just yet. Try another search, or add a new report to help the campus community." %}
+</section>
+{% endblock %}

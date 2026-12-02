@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ff">
+  <meta name="description" content="Campus Finds helps students reconnect with lost belongings through campus reports and smart matching.">
+  <title>{% block title %}Campus Finds{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'campus.css' %}">
+  <script src="{% static 'campus.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="Campus Finds home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" role="img"><circle cx="18" cy="18" r="10.5" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="m26 26 9 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/><path d="M12 18h12M18 12v12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg>
+        </span>
+        <span>Campus <b>Finds</b><i>.</i></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}">Home</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}">My space</a>
+          <a href="{% url 'item_search' %}">Explore</a>
+          <a href="{% url 'matches' %}">Smart matches</a>
+          {% if user.is_staff %}<a href="{% url 'administrator_dashboard' %}">Admin</a>{% endif %}
+          <a href="{% url 'profile' %}">Profile</a>
+          <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+        {% else %}
+          <a href="{% url 'item_search' %}">Explore items</a>
+          <a href="{% url 'login' %}">Log in</a>
+          <a class="nav-cta" href="{% url 'register' %}">Join Campus Finds <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  {% if messages %}
+    <div class="message-area" role="status">
+      {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">+</span><span>Campus <b>Finds</b><i>.</i></span></a>
+        <p>Little things matter. Let’s help them find their way back.</p>
+      </div>
+      <div class="footer-links"><span class="footer-label">Find your way</span><a href="{% url 'item_search' %}">Explore items</a><a href="{% url 'matches' %}">Smart matching</a></div>
+      <div class="footer-links"><span class="footer-label">Be part of it</span><a href="{% url 'report_create' 'lost' %}">Report something lost</a><a href="{% url 'report_create' 'found' %}">Report something found</a></div>
+    </div>
+    <div class="footer-bottom"><span>Made for campus, with care <span aria-hidden="true">✦</span></span><span>Campus Finds · Lost, found, and reunited.</span></div>
+  </footer>
+</body>
+</html>

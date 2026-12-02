@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My profile | Campus Finds{% endblock %}
+{% block content %}
+<section class="profile-page page-shell narrow">
+  <div class="profile-banner"><span class="profile-avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span><div><span class="eyebrow eyebrow-yellow">A LITTLE ABOUT YOU</span><h1>{{ user.get_full_name|default:user.username }}</h1><p>Your student profile, just for you.</p></div><span class="profile-spark" aria-hidden="true">✳</span></div>
+  <div class="form-card profile-details">
+    <div class="section-heading compact"><div><span class="eyebrow eyebrow-lilac">YOUR DETAILS</span><h2>Student profile</h2></div></div>
+    <dl><dt>Full name</dt><dd>{{ user.get_full_name|default:user.username }}</dd><dt>Username</dt><dd>{{ user.username }}</dd><dt>Email</dt><dd>{{ user.email }}</dd>{% if user.student_profile %}<dt>Registration number</dt><dd>{{ user.student_profile.student_registration_number }}</dd><dt>Department or course</dt><dd>{{ user.student_profile.department }}</dd>{% endif %}</dl>
+    <a class="button button-ink" href="{% url 'dashboard' %}">Back to my space <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+{% endblock %}

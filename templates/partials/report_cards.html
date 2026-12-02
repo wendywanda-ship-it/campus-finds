@@ -1,0 +1,27 @@
+<div class="report-grid">
+  {% for report in reports %}
+    <article class="report-card">
+      <a class="report-card-visual" href="{% url 'item_detail' report.pk %}">
+        {% if report.image %}
+          <img class="report-image" src="{{ report.image.url }}" alt="Photograph of {{ report.item_name }}">
+        {% else %}
+          <span class="report-placeholder" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="43" cy="42" r="23" fill="none" stroke="currentColor" stroke-width="5"/><path d="m60 59 20 21" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M33 42h20M43 32v20" stroke="#f4c85f" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <span class="no-photo-label">No photo added</span>
+        {% endif %}
+        <span class="badge badge-{{ report.report_type }} report-type-float">{{ report.get_report_type_display }}</span>
+      </a>
+      <div class="report-card-content">
+        <div class="badge-row"><span class="badge badge-neutral">{{ report.get_category_display }}</span><span class="report-status">{{ report.get_status_display }}</span></div>
+        <h3><a href="{% url 'item_detail' report.pk %}">{{ report.item_name }}</a></h3>
+        <p>{{ report.description|truncatewords:18 }}</p>
+        <div class="report-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg>{{ report.location }}</span><span>{{ report.item_date|date:"M j" }}</span></div>
+        <div class="report-card-footer">
+          <a class="card-details-link" href="{% url 'item_detail' report.pk %}">View details <span aria-hidden="true">↗</span></a>
+          {% if report.user_id == user.id %}<a class="card-manage-link" href="{% url 'report_edit' report.pk %}">Manage</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <div class="empty-state"><span class="empty-flower" aria-hidden="true">✿</span><p>{{ empty_text|default:"No reports found." }}</p></div>
+  {% endfor %}
+</div>

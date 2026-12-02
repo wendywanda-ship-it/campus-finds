@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My campus space | Campus Finds{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+  <aside class="app-sidebar">
+    <div class="sidebar-campus"><span class="sidebar-campus-icon">✳</span><span>YOUR CAMPUS<br><b>Community space</b></span></div>
+    <span class="sidebar-label">YOUR SPACE</span>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a class="active" href="{% url 'dashboard' %}"><span class="side-icon">⌂</span> Overview</a>
+      <a href="{% url 'item_search' %}"><span class="side-icon">⌕</span> Explore items</a>
+      <a href="{% url 'matches' %}"><span class="side-icon">✧</span> Smart matches <span class="sidebar-count">{{ potential_matches }}</span></a>
+      <a href="{% url 'profile' %}"><span class="side-icon">♡</span> My profile</a>
+    </nav>
+    <span class="sidebar-label sidebar-label-lower">QUICK ACTIONS</span>
+    <a class="sidebar-action sidebar-action-lost" href="{% url 'report_create' 'lost' %}"><span>＋</span> Report lost item</a>
+    <a class="sidebar-action sidebar-action-found" href="{% url 'report_create' 'found' %}"><span>✦</span> Report found item</a>
+    <div class="sidebar-note"><span>✿</span><p>A kind campus is a better campus. Thanks for being here.</p></div>
+  </aside>
+
+  <div class="dashboard-main">
+    <section class="dashboard-welcome">
+      <div class="welcome-content">
+        <span class="eyebrow eyebrow-yellow">YOUR CAMPUS, CONNECTED</span>
+        <h1>Hey, {{ user.first_name|default:user.username }}! <span class="wave">✦</span></h1>
+        <p>Here’s your little corner of Campus Finds. Ready to make a reunion happen?</p>
+        <div class="button-row">
+          <a class="button button-ink" href="{% url 'report_create' 'lost' %}">＋ Report lost</a>
+          <a class="button button-glass" href="{% url 'report_create' 'found' %}">I found something <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="welcome-image">
+        <img src="{% static 'images/campus-life.jpg' %}" alt="Students spending time together on campus">
+        <span class="welcome-image-caption"><i></i> Looking out for each other</span>
+        <span class="welcome-sticker">campus<br>kindness<br><b>club</b> ♡</span>
+      </div>
+      <span class="welcome-deco" aria-hidden="true">✳</span>
+    </section>
+
+    <section class="dashboard-stats" aria-label="Your report statistics">
+      <article class="dashboard-stat stat-blue"><span class="dash-stat-icon">⌑</span><span class="dash-stat-label">All your reports</span><strong>{{ total_reports }}</strong><small>items in your story</small></article>
+      <article class="dashboard-stat stat-peach"><span class="dash-stat-icon">↗</span><span class="dash-stat-label">Reported lost</span><strong>{{ lost_reports }}</strong><small>we’re looking together</small></article>
+      <article class="dashboard-stat stat-yellow"><span class="dash-stat-icon">♡</span><span class="dash-stat-label">Reported found</span><strong>{{ found_reports }}</strong><small>you made someone’s day</small></article>
+      <a class="dashboard-stat stat-lilac stat-match-link" href="{% url 'matches' %}"><span class="dash-stat-icon">✧</span><span class="dash-stat-label">Potential matches</span><strong>{{ potential_matches }}</strong><small>See what connects <span aria-hidden="true">↗</span></small></a>
+    </section>
+
+    <section class="dashboard-recent">
+      <div class="section-heading compact"><div><span class="eyebrow eyebrow-lilac">YOUR ACTIVITY</span><h2>Recent reports</h2></div><a class="text-link" href="{% url 'item_search' %}">Explore campus reports <span aria-hidden="true">↗</span></a></div>
+      {% include "partials/report_cards.html" with reports=recent_reports empty_text="Your story starts with a report. Let’s get your first one up!" %}
+    </section>
+
+    <section class="dashboard-match-banner">
+      <div class="match-banner-symbol" aria-hidden="true"><span>⌕</span><i>✦</i></div>
+      <div><span class="eyebrow eyebrow-yellow">A FEW CLUES CAN CHANGE EVERYTHING</span><h2>Something might be waiting to be found.</h2><p>We look for meaningful similarities across your reports and the campus board.</p></div>
+      <a class="button button-ink" href="{% url 'matches' %}">Explore matches <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</div>
+{% endblock %}

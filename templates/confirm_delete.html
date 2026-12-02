@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete report | Campus Finds{% endblock %}
+{% block content %}
+<section class="delete-page">
+  <div class="delete-card">
+    <div class="delete-flower" aria-hidden="true">✿</div>
+    <span class="eyebrow eyebrow-peach">ONE LAST CHECK</span>
+    <h1>Remove “{{ report.item_name }}”?</h1>
+    <p>This will permanently remove your report from the campus board. If you’ve found what you were looking for, you can still keep the report as a little thank-you.</p>
+    <form method="post" class="button-row">{% csrf_token %}<button class="button button-danger" type="submit">Yes, delete report</button><a class="button button-soft" href="{% url 'item_detail' report.pk %}">No, keep it</a></form>
+  </div>
+</section>
+{% endblock %}

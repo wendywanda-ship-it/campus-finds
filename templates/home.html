@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Campus Finds | Lost something? Let’s find it.{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="home-hero-copy">
+    <div class="welcome-chip"><span class="chip-sparkle">✳</span> Your campus, a little more connected</div>
+    <h1>Lost Something on <span>Campus?</span><em>Let’s Find It!</em></h1>
+    <p class="hero-description">From lecture halls to late-night study spots, Campus Finds brings students together to reunite with the things they love.</p>
+    <div class="button-row hero-actions">
+      <a class="button button-lilac" href="{% url 'report_create' 'lost' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Report lost</a>
+      <a class="button button-peach" href="{% url 'report_create' 'found' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg> Report found</a>
+      <a class="button button-soft" href="{% url 'item_search' %}">Explore items <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-reassurance"><span class="avatar-stack" aria-hidden="true"><i>✦</i><i>⌕</i><i>♡</i></span><span>A little kindness goes a long way.</span></div>
+  </div>
+  <div class="hero-collage" aria-label="Students and campus life">
+    <div class="collage-orbit"></div>
+    <figure class="collage-main photo-frame photo-frame-main">
+      <img src="{% static 'images/campus-life.jpg' %}" alt="Students enjoying life together on campus">
+      <span class="photo-caption"><span class="caption-dot"></span> A community that looks out for you</span>
+    </figure>
+    <figure class="collage-small photo-frame photo-frame-library">
+      <img src="{% static 'images/campus-library.jpg' %}" alt="Quiet university library lined with books">
+    </figure>
+    <div class="search-lens" aria-hidden="true">
+      <svg viewBox="0 0 140 140"><circle cx="57" cy="57" r="34" fill="#fffdf7" stroke="#26264f" stroke-width="7"/><path d="m82 82 32 32" stroke="#26264f" stroke-linecap="round" stroke-width="13"/><path d="M41 57h32M57 41v32" stroke="#c5a7f2" stroke-linecap="round" stroke-width="5"/><circle cx="101" cy="34" r="8" fill="#f3b5b3"/><path d="m28 106 5 7 11 1-8 7 2 11-10-5-9 5 2-11-8-7 11-1z" fill="#f1ca62"/></svg>
+    </div>
+    <div class="hero-count-card">
+      <span class="count-icon" aria-hidden="true">✦</span>
+      <div><strong>{{ total_reports }}</strong><span>campus reports shared</span></div>
+      <span class="count-arrow" aria-hidden="true">↗</span>
+    </div>
+    <span class="collage-spark spark-one" aria-hidden="true">✳</span>
+    <span class="collage-spark spark-two" aria-hidden="true">✦</span>
+  </div>
+</section>
+
+<section class="quick-facts" aria-label="Campus Finds community statistics">
+  <div class="quick-fact"><span class="fact-icon fact-icon-blue">⌕</span><div><strong>{{ total_reports }}</strong><span>reports shared</span></div></div>
+  <span class="fact-divider" aria-hidden="true"></span>
+  <div class="quick-fact"><span class="fact-icon fact-icon-lilac">↗</span><div><strong>{{ lost_reports }}</strong><span>items reported lost</span></div></div>
+  <span class="fact-divider" aria-hidden="true"></span>
+  <div class="quick-fact"><span class="fact-icon fact-icon-yellow">♡</span><div><strong>{{ found_reports }}</strong><span>items found</span></div></div>
+  <span class="fact-note">Real campus reports, updated as students share.</span>
+</section>
+
+<section class="section how-section" id="how-it-works">
+  <div class="section-heading">
+    <span class="eyebrow eyebrow-lilac">A LITTLE HELP GOES A LONG WAY</span>
+    <h2>Found it. Lost it. <span>We’ve got you.</span></h2>
+    <p>Getting back to what matters is easier when we do it together.</p>
+  </div>
+  <div class="steps-grid">
+    <article class="step-card step-blue">
+      <span class="step-number">01 <i>—</i> SHARE</span>
+      <div class="step-illustration illustration-report" aria-hidden="true"><span class="paper-lines"></span><span class="paper-sticker">✦</span><span class="pencil">✎</span></div>
+      <h3>Tell us what happened</h3><p>Share a few details about what you lost or found. A photo helps, but a good description works too.</p>
+    </article>
+    <article class="step-card step-lilac">
+      <span class="step-number">02 <i>—</i> DISCOVER</span>
+      <div class="step-illustration illustration-search" aria-hidden="true"><span class="lens-icon">⌕</span><span class="mini-star">✦</span><span class="mini-dot"></span></div>
+      <h3>Let the clues connect</h3><p>Browse campus reports and see thoughtful suggestions based on item details, place, and date.</p>
+    </article>
+    <article class="step-card step-yellow">
+      <span class="step-number">03 <i>—</i> REUNITE</span>
+      <div class="step-illustration illustration-reunite" aria-hidden="true"><span class="heart">♡</span><span class="orbit-dot">✦</span><span class="orbit-line"></span></div>
+      <h3>Make someone’s day</h3><p>Spot something familiar? Open the report and connect through your campus community.</p>
+    </article>
+  </div>
+</section>
+
+<section class="smart-section">
+  <div class="smart-copy">
+    <span class="eyebrow eyebrow-yellow">THE CLUES, CONNECTED</span>
+    <h2>A little smart thinking.<br><span>A lot of happy reunions.</span></h2>
+    <p>Our transparent matching compares names, descriptions, categories, campus locations, and dates to surface real reports that may be connected.</p>
+    <a class="button button-ink" href="{% url 'matches' %}">See your potential matches <span aria-hidden="true">↗</span></a>
+    <p class="smart-note"><span aria-hidden="true">✦</span> Suggestions are clues—not confirmations. You stay in control.</p>
+  </div>
+  <div class="smart-visual">
+    <div class="smart-photo"><img src="{% static 'images/student-study.jpg' %}" alt="Student studying at a campus desk"></div>
+    <div class="smart-photo-small"><img src="{% static 'images/campus-friends.jpg' %}" alt="Students sharing a moment on campus"></div>
+    <div class="smart-sticker">good<br><b>things</b><br>find their<br>way <span>♡</span></div>
+    <div class="smart-lens" aria-hidden="true">⌕</div>
+    <span class="smart-spark" aria-hidden="true">✳</span>
+  </div>
+</section>
+
+<section class="closing-note">
+  <div class="closing-doodle" aria-hidden="true">✳</div>
+  <div><span class="eyebrow eyebrow-lilac">YOUR CAMPUS IS FULL OF GOOD PEOPLE</span><h2>Make the next reunion happen.</h2><p>One thoughtful report could be the best part of someone’s day.</p></div>
+  <a class="button button-lilac" href="{% url 'register' %}">Join the community <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}
